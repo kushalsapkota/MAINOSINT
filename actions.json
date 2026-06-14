@@ -1,0 +1,20 @@
+[
+{
+"id": "ACT1001",
+"type": "person_status",
+"target_id": "19138",
+"target_name": "Dipak Rai",
+"new_status": "wanted",
+"reason": "Suspect in theft case CR-2026-114, last seen Ratnapark.",
+"officer_id": "OFF1",
+"officer_name": "Insp. R. Thapa",
+"officer_role": "area_supervisor",
+"supervisor_id": null,
+"area_id": "KTM",
+"ts": 1781036988.8893707,
+"time_str": "2026-06-09 22:29:48",
+"state": "approved",
+"decided_by": "Insp. R. Thapa",
+"decided_ts": "2026-06-09 22:29:48"
+}
+]

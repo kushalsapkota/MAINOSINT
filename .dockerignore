@@ -1,0 +1,35 @@
+# --- Build context exclusions (keeps the image small & the build fast) ---
+
+# Local virtualenv — rebuilt fresh inside the image
+venv/
+
+# 2.1 GB of downloaded ML models — mounted as a volume instead of baked in
+models/
+
+# Persistent DuckDB + bulk dataset drops — mounted as a volume
+data/
+
+# Mutable runtime data — mounted as volumes
+recordings/
+logs_data/
+
+# macOS AppleDouble junk + Python caches
+._*
+.DS_Store
+__pycache__/
+*.pyc
+
+# Self-signed certs are regenerated on first boot
+cert.pem
+key.pem
+
+# Editor/VCS
+.git/
+.idea/
+.vscode/
+
+# Don't copy compose/docker files into the image
+docker-compose.yml
+Dockerfile
+.dockerignore
+.env

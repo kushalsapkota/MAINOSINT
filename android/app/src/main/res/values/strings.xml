@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NP Field Intelligence</string>
+    <string name="ptt_acc_desc">Lets the Volume-Up key work as a push-to-talk radio button — even when the screen is off or the app is closed. Enable this so officers can transmit without opening the app.</string>
+</resources>

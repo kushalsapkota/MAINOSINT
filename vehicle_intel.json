@@ -1,0 +1,36 @@
+{
+"flags": {
+"बा|9|ख|8888": {
+"plate": "बा 9 ख 8888",
+"status": "stolen",
+"reason": "Reported stolen from Thamel, 2026-05-28",
+"reported_by": "Insp. Bishnu Adhikari",
+"reported_at": "2026-05-28 09:10:00",
+"sightings": []
+}
+},
+"fines": {
+"बा|1|च|0123": [
+{
+"amount": 1500,
+"reason": "No parking zone",
+"date": "2026-04-12",
+"paid": false
+},
+{
+"amount": 1000,
+"reason": "Over-speeding (Ring Road)",
+"date": "2026-05-03",
+"paid": false
+}
+],
+"को|2|प|4567": [
+{
+"amount": 500,
+"reason": "Signal jump",
+"date": "2026-05-21",
+"paid": false
+}
+]
+}
+}

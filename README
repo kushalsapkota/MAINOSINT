@@ -1,0 +1,37 @@
+
+# Nepal Police OSINT Platform
+
+A fully offline, AI‑powered open‑source intelligence platform built for the Nepal Police.  
+Combines citizen search, real‑time CCTV surveillance, Telegram OSINT, deep‑fake detection,  
+leak intelligence, and a conversational AI agent – all running on a single laptop.
+
+## Features
+
+| Module | Description |
+|--------|-------------|
+| **Citizen Search** | Multi‑field search across 6.4M+ citizen records (name, phone, DOB, ID) using DuckDB |
+| **Face Recognition** | Upload a photo to find matching citizens (InsightFace) with adjustable similarity threshold |
+| **CCTV Surveillance** | Stream from a phone camera, real‑time face detection, watchlist alerts (wanted / missing) |
+| **Watchlist Manager** | Add photos to a watchlist with “Wanted” or “Missing” status for live CCTV alerts |
+| **Telegram OSINT** | Search a local cache of Telegram users by username, phone, or user ID with carrier info |
+| **Threat Intelligence** | AI‑powered leak database lookup – analyzes leaked credentials and gives security advice |
+| **Deep‑Fake Detector** | Spectral‑slope analysis + ViT classifier that detects AI‑generated faces offline |
+| **Intelligence Agent** | Conversational AI (Ollama) with access to all databases – ask questions in plain English |
+| **Forensic RAG (optional)** | Ask questions about police SOPs / penal codes and get citation‑backed answers |
+| **Voice Assistant** | Hands‑free querying using local speech‑to‑text and a natural Nepali female voice |
+
+## Architecture
+
+All components run inside a single FastAPI server on port 8000 (HTTPS with a self‑signed certificate).  
+DuckDB provides in‑memory SQL analytics across citizen, leak, and Telegram databases.  
+Ollama serves local LLMs (Mistral, TinyLlama, Phi‑3) for the conversational agent and leak summaries.
+┌───────────────────────────────────────────────────────┐
+│ FastAPI Server (HTTPS) │
+├──────────────┬──────────────┬─────────────────────────┤
+│ Citizen DB │ Leak DB │ Telegram Cache │
+│ (DuckDB) │ (DuckDB) │ (DuckDB) │
+├──────────────┴──────────────┴─────────────────────────┤
+│ InsightFace (face detection & recognition) │
+│ Ollama (LLM for agent & threat intelligence) │
+│ OpenCV (CCTV frame processing) │
+│ Transformers (deep‑fake ViT classifier) │

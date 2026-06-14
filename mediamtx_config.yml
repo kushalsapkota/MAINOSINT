@@ -1,0 +1,28 @@
+# MediaMTX config for the OSINT CCTV platform.
+# Ports MUST match rtmp_server.py: RTMP 1935, RTSP 8554, HLS 8888, control API 9997.
+logLevel: info
+logDestinations: [stdout]
+
+# Control API — rtmp_server.active_streams() polls http://127.0.0.1:9997/v3/paths/list
+api: yes
+apiAddress: 127.0.0.1:9997
+
+# RTMP ingest (OBS / Larix / RTMP cameras push here: rtmp://<host>:1935/<camId>)
+rtmp: yes
+rtmpAddress: :1935
+
+# Re-publish every ingested stream as RTSP (the app auto-pulls rtsp://127.0.0.1:8554/<name>)
+rtsp: yes
+rtspAddress: :8554
+
+# HLS for browser playback
+hls: yes
+hlsAddress: :8888
+
+# Protocols we don't use — keep the open-port surface minimal.
+webrtc: no
+srt: no
+
+# Accept any pushed path name (cam1, cam7, …) with default settings.
+paths:
+  all_others:

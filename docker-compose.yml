@@ -1,0 +1,81 @@
+# ---------------------------------------------------------------------------
+# One command to run the whole platform:  docker compose up --build
+#
+#   app          backend + frontend + embedded DuckDB   -> https://localhost:8000
+#   ollama       local LLM server                       -> http://localhost:11434
+#   ollama-init  one-shot: pulls the model, then exits
+#
+# DuckDB is embedded inside `app` (it reads the .jsonl files), so there is no
+# separate database container — the data lives in mounted volumes below.
+# ---------------------------------------------------------------------------
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: osint-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama          # cache pulled models across restarts
+    restart: unless-stopped
+    # GPU acceleration (needs the NVIDIA Container Toolkit on the host).
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Pulls the chat model once Ollama is healthy, then exits (restart: no).
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: osint-ollama-init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull ${OSINT_AI_MODEL:-qwen2.5:3b}"]
+    restart: "no"
+
+  app:
+    build: .
+    container_name: osint-app
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - OSINT_AI_MODEL=${OSINT_AI_MODEL:-qwen2.5:3b}
+    ports:
+      - "8000:8000"      # Web UI / API (HTTPS, self-signed)
+      - "1935:1935"      # RTMP  (optional streaming)
+      - "8554:8554"      # RTSP  (optional streaming)
+      - "8888:8888"      # HLS   (optional streaming)
+    volumes:
+      # Heavy / mutable data kept OUT of the image and persisted on the host:
+      - ./data:/app/data                           # persistent DuckDB + bulk .jsonl drops
+      - ./models:/app/models                       # 2.1 GB of ML models
+      - ./logs_data:/app/logs_data                 # log ingest data
+      - ./recordings:/app/recordings               # CCTV/stream captures
+      # Files the app writes back to (enrollment, watchlist) — persisted:
+      - ./face_encodings.pkl:/app/face_encodings.pkl
+      - ./watchlist.pkl:/app/watchlist.pkl
+    restart: unless-stopped
+    # GPU for the deepfake / face-recognition (PyTorch) workloads.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  ollama-data:

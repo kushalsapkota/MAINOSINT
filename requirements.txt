@@ -1,0 +1,51 @@
+fastapi
+uvicorn
+websockets        # REQUIRED for the live dashboard /ws/stream feed — without it uvicorn rejects all WebSocket upgrades
+pywebpush         # Web push (VAPID) for officer push notifications
+duckdb
+pandas
+numpy
+customtkinter
+fpdf2
+opencv-python
+insightface
+python-multipart
+
+# Alternate face engine: DeepFace in YOLO mode (admin-switchable).
+# Lazily imported — only loaded when the deepface engine is selected.
+deepface
+ultralytics        # YOLO (yolov8n-face) detector backend for DeepFace
+tf-keras           # DeepFace needs the Keras 2 API on TensorFlow >= 2.16
+# NOTE: after installing, run `pip uninstall -y triton`. DeepFace/ultralytics pull a
+# torch build bundling Triton, whose native module segfaults on import alongside
+# onnxruntime + TensorFlow. We do CPU/ONNX inference, so Triton is never needed.
+# Security (SSL Certificates)
+cryptography
+
+# Deepfake Detection (ViT / Transformers)
+transformers
+torch
+torchvision
+timm
+
+# Standalone Tools
+flask
+requests
+pillow
+
+# Local LLM
+ollama
+
+# Voice Assistant
+pyttsx3
+SpeechRecognition
+sounddevice
+soundfile
+vosk
+edge-tts
+
+# Forensic RAG (optional)
+chromadb
+langchain
+langchain-community
+sentence-transformers

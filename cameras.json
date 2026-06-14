@@ -1,0 +1,38 @@
+{
+  "cam1": {
+    "label": "Camera 1",
+    "location": "Main Gate",
+    "source": {
+      "type": "rtmp"
+    },
+    "enabled": true,
+    "area_id": "A2"
+  },
+  "cam2": {
+    "label": "Test Gate",
+    "location": "Main Gate",
+    "source": {
+      "type": "browser"
+    },
+    "area_id": null,
+    "enabled": true
+  },
+  "cam3": {
+    "label": "Camera 3",
+    "location": "",
+    "source": {
+      "type": "browser"
+    },
+    "area_id": null,
+    "enabled": true
+  },
+  "cam4": {
+    "label": "Camera 4",
+    "location": "",
+    "source": {
+      "type": "browser"
+    },
+    "area_id": null,
+    "enabled": true
+  }
+}

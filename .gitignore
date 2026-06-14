@@ -1,0 +1,71 @@
+# ---- Python ----
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ---- Claude Code / AI tooling (keep private) ----
+.claude/
+CLAUDE.md
+*.claude
+
+# ---- Secrets / certs (real values stay local, NEVER pushed) ----
+secrets_local.py
+org.json
+zoom_state.json
+*.pem
+*.key
+*.keystore
+.env
+.env.*
+!.env.example
+
+# ---- Unused/legacy scripts that embed the ANPR API key ----
+lai.py
+nepal_anpr_python_classic_right_keypad.py
+
+# ---- ML models & heavy binaries (re-download via the *_models scripts) ----
+models/
+mediamtx/mediamtx
+mediamtx/
+docker-bundle.zip
+
+# ---- Our data / databases / encodings (keep private) ----
+data/
+recordings/
+logs_data/
+applicant_fail/
+*.duckdb
+*.duckdb.wal
+*.wal
+*.pkl
+*.jsonl
+phonebook.jsonl
+phonebook.sample.jsonl
+
+# ---- Logs / runtime ----
+*.log
+server.log
+/tmp/
+
+# ---- Backups / copies / scratch ----
+*copy*.py
+*(copy*
+deleted.py
+deleted1.py
+*_backup.*
+*placeholder_backup*
+
+# ---- Android: keep source, drop build output & local config ----
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.log
+android/setup-toolchain.sh
+*.apk
+*.aab
+
+# ---- macOS resource-fork cruft ----
+._*
+.DS_Store
